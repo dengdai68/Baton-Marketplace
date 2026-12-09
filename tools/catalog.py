@@ -4,6 +4,9 @@ import argparse
 import json
 from pathlib import Path
 import re
+from urllib.error import HTTPError
+from urllib.parse import quote
+from urllib.request import urlopen
 import zipfile
 
 
@@ -44,15 +47,46 @@ def entries(catalog):
     return plugins
 
 
+def verify_upstream(item):
+    source = item["source"]
+    repository = source["url"][len("https://github.com/"):-len(".git")]
+    directory = source.get("path", "").strip("/")
+    files = ["SKILL.md"] if item.get("skills") else [
+        ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "plugin.json"
+    ]
+    for filename in files:
+        path = "/".join(part for part in (directory, filename) if part)
+        url = f"https://raw.githubusercontent.com/{repository}/{source['sha']}/{quote(path)}"
+        try:
+            with urlopen(url, timeout=30) as response:
+                if not response.read(1):
+                    raise ValueError(f"{item['name']}: empty {path}")
+                print(f"Verified {item['name']}: {path}")
+                return
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+    raise ValueError(f"{item['name']}: entry point missing at the pinned revision")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write individual install ZIPs to this directory")
-    output = parser.parse_args().output
+    parser.add_argument("--verify-upstream", action="store_true", help="check each new or changed entry point on GitHub")
+    parser.add_argument("--previous", type=Path, help="previous manifest for incremental verification")
+    args = parser.parse_args()
+    output = args.output
     manifest = (ROOT / MANIFEST).read_bytes()
     if len(manifest) > 1024 * 1024:
         raise ValueError("Catalog exceeds Baton's 1 MiB manifest limit")
     catalog = json.loads(manifest)
     plugins = entries(catalog)
+    if args.verify_upstream:
+        previous = json.loads(args.previous.read_bytes())["plugins"] if args.previous else []
+        by_name = {item["name"]: item for item in previous}
+        for item in plugins:
+            if item != by_name.get(item["name"]):
+                verify_upstream(item)
     if output:
         output.mkdir(parents=True, exist_ok=True)
         for item in plugins:

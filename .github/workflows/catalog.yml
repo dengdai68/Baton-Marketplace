@@ -10,7 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/catalog.py --output dist
+        with:
+          fetch-depth: 0
+      - name: Check registry and changed upstream entry points
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          previous="$RUNNER_TEMP/previous-marketplace.json"
+          if git show "$BASE:.claude-plugin/marketplace.json" > "$previous" 2>/dev/null; then
+            python3 tools/catalog.py --verify-upstream --previous "$previous" --output dist
+          else
+            python3 tools/catalog.py --verify-upstream --output dist
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: install-packs

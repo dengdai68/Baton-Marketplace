@@ -16,4 +16,4 @@
 
 本地可运行 `python3 tools/catalog.py` 校验，或运行 `python3 tools/catalog.py --output dist` 生成可导入的单项 ZIP。合入 main 后，Baton 在线目录会读取更新，GitHub Actions 会更新下载包。升级时保持条目名称稳定并修改 SHA。下架时从数组删除条目。
 
-第三方扩展各自适用上游许可。安装前可从清单检查来源与版本。
+提交 PR 后，CI 会访问新增或变更条目固定提交中的 `SKILL.md` 或插件 manifest。可在本机执行 `python3 tools/catalog.py --verify-upstream` 核对全部登记的入口文件。第三方扩展各自适用上游许可。
