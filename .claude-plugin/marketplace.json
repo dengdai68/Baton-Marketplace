@@ -1,0 +1,49 @@
+{
+  "name": "baton-marketplace",
+  "owner": {
+    "name": "Baton"
+  },
+  "plugins": [
+    {
+      "name": "airtable-overview",
+      "description": "理解 Airtable 的数据模型、表、视图和自动化。",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Airtable/skills.git",
+        "path": "plugins/airtable/skills/airtable-overview",
+        "sha": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8"
+      },
+      "strict": false,
+      "skills": [
+        "./SKILL.md"
+      ]
+    },
+    {
+      "name": "brand-guidelines",
+      "description": "为文档和演示应用 Anthropic 的品牌配色与字体。",
+      "license": "Apache-2.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/brand-guidelines",
+        "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "strict": false,
+      "skills": [
+        "./SKILL.md"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "description": "使用 Anthropic 的前端设计插件实现用户界面。",
+      "license": "Apache-2.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "sha": "97d48671a0c2549d39b604f82d76fbd4e73e9d6a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Validate and publish catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/catalog.py --output dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: install-packs
+          path: dist/*.zip
+          if-no-files-found: warn
+  publish:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-catalog
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/catalog.py --output dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if ! gh release view catalog >/dev/null 2>&1; then
+            gh release create catalog --title 'Baton 单项安装包' --notes '解压一个 ZIP，在 Baton 插件市场选择本地目录导入。每个包从固定的上游 Git 提交取件。'
+          fi
+          for pack in dist/*.zip; do
+            [ ! -f "$pack" ] || gh release upload catalog "$pack" --clobber
+          done
+          gh release view catalog --json assets --jq '.assets[].name' | while IFS= read -r name; do
+            case "$name" in
+              *.zip) [ -f "dist/$name" ] || gh release delete-asset catalog "$name" --yes ;;
+            esac
+          done

@@ -1,0 +1,19 @@
+# Baton Marketplace
+
+[Baton](https://github.com/dengdai68/Baton) 的公共插件与 Agent Skill 目录。每条登记指向作者仓库中的一个固定 Git 提交。目录由 GitHub 托管，安装、员工分配及任务运行由用户的 Baton 处理。
+
+## 安装
+
+在带有「在线发现」入口的 Baton 客户端打开 **插件市场 → 在线发现**，搜索名称或用途，检查来源后安装，再到员工或角色的工具配置中添加插件。
+
+现有支持本地市场清单的 Baton 客户端也可以安装单项扩展。下载对应的 ZIP，解压，在 **插件市场 → 安装插件 → 本地目录** 填入解压出的插件目录。包里保存的是单项清单，首次安装需要连接 GitHub。[单项安装包](https://github.com/dengdai68/Baton-Marketplace/releases/tag/catalog)
+
+如需安装登记的全部扩展，在 **安装插件 → Git 仓库** 中输入 `https://github.com/dengdai68/Baton-Marketplace.git`。完整安装会处理清单中的每一项。插件包含的 MCP 服务在 Baton 中单独分配。
+
+## 登记或更新
+
+编辑 [marketplace.json](.claude-plugin/marketplace.json) 的 `plugins` 数组并提交 PR。沿用已有条目的格式，填写唯一名称、用途、上游许可证、HTTPS Git 地址与完整的 40 位小写提交 SHA。仓库子目录用 `git-subdir` 和相对路径；根插件可用 `url`。裸 Skill 需显式写 `"skills": ["./SKILL.md"]` 和 `"strict": false`。原生插件沿用其自己的 manifest。
+
+本地可运行 `python3 tools/catalog.py` 校验，或运行 `python3 tools/catalog.py --output dist` 生成可导入的单项 ZIP。合入 main 后，Baton 在线目录会读取更新，GitHub Actions 会更新下载包。升级时保持条目名称稳定并修改 SHA。下架时从数组删除条目。
+
+第三方扩展各自适用上游许可。安装前可从清单检查来源与版本。
