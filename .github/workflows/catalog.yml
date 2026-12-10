@@ -54,3 +54,13 @@ jobs:
               *.zip) [ -f "dist/$name" ] || gh release delete-asset catalog "$name" --yes ;;
             esac
           done
+      - name: Refresh the repository homepage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 tools/catalog.py --readme
+          if ! git diff --quiet -- README.md; then
+            git add README.md
+            git commit -m 'docs: refresh the public marketplace catalog'
+            git push origin HEAD:main
+          fi

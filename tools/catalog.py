@@ -1,6 +1,7 @@
 """Validate the registry and build one Baton-importable directory per ZIP."""
 
 import argparse
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -69,11 +70,34 @@ def verify_upstream(item):
     raise ValueError(f"{item['name']}: entry point missing at the pinned revision")
 
 
+def update_readme(plugins):
+    start, end = "<!-- catalog:start -->", "<!-- catalog:end -->"
+    path = ROOT / "README.md"
+    before, section = path.read_text(encoding="utf-8").split(start)
+    _, after = section.split(end)
+    lines = [f"## 可安装目录（{len(plugins)} 项）", "",
+             "| 条目 | 类型 | 用途 | 固定版本源码 | 安装包 |",
+             "| --- | --- | --- | --- | --- |"]
+    for item in sorted(plugins, key=lambda entry: entry["name"]):
+        source = item["source"]
+        repo = source["url"].removesuffix(".git")
+        owner_repo = repo.removeprefix("https://github.com/")
+        subdir = quote(source.get("path", "").strip("/"))
+        link = f"{repo}/tree/{source['sha']}" + (f"/{subdir}" if subdir else "")
+        name = item["name"]
+        kind = "Skill" if "skills" in item else "插件"
+        description = escape(" ".join(item["description"].split())).replace("|", "&#124;")
+        download = f"https://github.com/dengdai68/Baton-Marketplace/releases/download/catalog/{name}.zip"
+        lines.append(f"| **{name}** | {kind} | {description} | [{owner_repo}]({link}) | [下载 ZIP]({download}) |")
+    path.write_text(before + start + "\n\n" + "\n".join(lines) + "\n\n" + end + after, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write individual install ZIPs to this directory")
     parser.add_argument("--verify-upstream", action="store_true", help="check each new or changed entry point on GitHub")
     parser.add_argument("--previous", type=Path, help="previous manifest for incremental verification")
+    parser.add_argument("--readme", action="store_true", help="refresh the public catalog table in README.md")
     args = parser.parse_args()
     output = args.output
     manifest = (ROOT / MANIFEST).read_bytes()
@@ -81,6 +105,8 @@ def main():
         raise ValueError("Catalog exceeds Baton's 1 MiB manifest limit")
     catalog = json.loads(manifest)
     plugins = entries(catalog)
+    if args.readme:
+        update_readme(plugins)
     if args.verify_upstream:
         previous = json.loads(args.previous.read_bytes())["plugins"] if args.previous else []
         by_name = {item["name"]: item for item in previous}

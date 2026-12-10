@@ -2,6 +2,20 @@
 
 [Baton](https://github.com/dengdai68/Baton) 的公共插件与 Agent Skill 目录。每条登记指向作者仓库中的一个固定 Git 提交。目录由 GitHub 托管，安装、员工分配及任务运行由用户的 Baton 处理。
 
+选好条目后点 **下载 ZIP**，解压，再到 Baton 的 **插件市场 → 安装插件 → 本地目录** 选择解压出的目录。首次安装时 Baton 会从上游获取固定版本的文件。
+
+<!-- catalog:start -->
+
+## 可安装目录（3 项）
+
+| 条目 | 类型 | 用途 | 固定版本源码 | 安装包 |
+| --- | --- | --- | --- | --- |
+| **airtable-overview** | Skill | 理解 Airtable 的数据模型、表、视图和自动化。 | [Airtable/skills](https://github.com/Airtable/skills/tree/812ee67f1fd3d76fb45ff8df40afaa0448602ba8/plugins/airtable/skills/airtable-overview) | [下载 ZIP](https://github.com/dengdai68/Baton-Marketplace/releases/download/catalog/airtable-overview.zip) |
+| **brand-guidelines** | Skill | 为文档和演示应用 Anthropic 的品牌配色与字体。 | [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines) | [下载 ZIP](https://github.com/dengdai68/Baton-Marketplace/releases/download/catalog/brand-guidelines.zip) |
+| **frontend-design** | 插件 | 使用 Anthropic 的前端设计插件实现用户界面。 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/frontend-design) | [下载 ZIP](https://github.com/dengdai68/Baton-Marketplace/releases/download/catalog/frontend-design.zip) |
+
+<!-- catalog:end -->
+
 ## 安装
 
 在带有「在线发现」入口的 Baton 客户端打开 **插件市场 → 在线发现**，搜索名称或用途，检查来源后安装，再到员工或角色的工具配置中添加插件。
