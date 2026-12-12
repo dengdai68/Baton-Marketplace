@@ -1,6 +1,6 @@
 # Baton Marketplace
 
-[Baton](https://github.com/dengdai68/Baton) 的公共插件与 Agent Skill 目录。每条登记指向作者仓库中的一个固定 Git 提交。目录由 GitHub 托管，安装、员工分配及任务运行由用户的 Baton 处理。
+[Baton](https://github.com/dengdai68/Baton) 的公共插件与 Agent Skill 目录。根目录的 [marketplace.json](marketplace.json) 是 Baton 市场清单。每条登记指向作者仓库中的一个固定 Git 提交。安装、员工分配和目标 Runtime 的兼容性检查由 Baton 处理。
 
 选好条目后点 **下载 ZIP**，解压，再到 Baton 的 **插件市场 → 安装插件 → 本地目录** 选择解压出的目录。首次安装时 Baton 会从上游获取固定版本的文件。
 
@@ -56,8 +56,16 @@
 
 ## 登记或更新
 
-编辑 [marketplace.json](.claude-plugin/marketplace.json) 的 `plugins` 数组并提交 PR。沿用已有条目的格式，填写唯一名称、用途、上游许可证、HTTPS Git 地址与完整的 40 位小写提交 SHA。仓库子目录用 `git-subdir` 和相对路径；根插件可用 `url`。裸 Skill 需显式写 `"skills": ["./SKILL.md"]` 和 `"strict": false`。原生插件沿用其自己的 manifest。
+在根目录的 [marketplace.json](marketplace.json) 编辑 `entries`，再运行 `python3 tools/catalog.py --write-legacy` 并提交 PR。`schemaVersion` 当前为 `1`，每条登记需要一个唯一且稳定的 `name`、`description`、上游 `license` 和以下字段。
 
-本地可运行 `python3 tools/catalog.py` 校验，或运行 `python3 tools/catalog.py --output dist` 生成可导入的单项 ZIP。合入 main 后，Baton 在线目录会读取更新，GitHub Actions 会更新下载包。升级时保持条目名称稳定并修改 SHA。下架时从数组删除条目。
+| 字段 | 填写方法 |
+| --- | --- |
+| `kind` | 独立 Skill 填 `skill`，其来源目录须含 `SKILL.md`。插件包填 `plugin`，Baton 按上游清单和组件判断各 Runtime 能用的能力。 |
+| `source.type` | 公共目录填 `git`。手动安装其他 Baton 市场时，也可用 `local` 和相对于市场根目录的 `path`。 |
+| `source.url` | 公共目录使用 `https://github.com/所有者/仓库.git`。 |
+| `source.commit` | 完整的 40 位小写 Git 提交 ID。 |
+| `source.path` | 可省略。填仓库内的相对目录；省略时使用仓库根目录。 |
 
-提交 PR 后，CI 会访问新增或变更条目固定提交中的 `SKILL.md` 或插件 manifest。可在本机执行 `python3 tools/catalog.py --verify-upstream` 核对全部登记的入口文件。第三方扩展各自适用上游许可。
+`--write-legacy` 从根清单生成供旧版 Baton 读取的 `.claude-plugin/marketplace.json`。本地可运行 `python3 tools/catalog.py` 校验，或运行 `python3 tools/catalog.py --output dist` 生成能被新旧 Baton 导入的单项 ZIP。合入 `main` 后，Baton 在线目录会读取更新，GitHub Actions 会更新下载包和首页表格。升级时保持条目名称稳定并修改 `commit`。下架时从 `entries` 删除条目。
+
+提交 PR 后，CI 会检查生成的兼容清单，并访问新增或变更条目的 `SKILL.md`、`.claude-plugin/plugin.json`、`.codex-plugin/plugin.json` 或根 `plugin.json`。可在本机执行 `python3 tools/catalog.py --verify-upstream` 核对全部登记的入口文件。第三方扩展各自适用上游许可。
