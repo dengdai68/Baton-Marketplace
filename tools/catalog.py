@@ -12,13 +12,20 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ".claude-plugin/marketplace.json"
+MANIFEST = "marketplace.json"
+LEGACY_MANIFEST = ".claude-plugin/marketplace.json"
+
+
+def json_text(value):
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
 def entries(catalog):
-    plugins = catalog["plugins"]
+    if type(catalog.get("schemaVersion")) is not int or catalog["schemaVersion"] != 1:
+        raise ValueError("Expected Baton marketplace schemaVersion 1")
+    plugins = catalog["entries"]
     if not isinstance(plugins, list):
-        raise ValueError("plugins must be an array")
+        raise ValueError("entries must be an array")
     seen = set()
     for item in plugins:
         name = item["name"]
@@ -26,38 +33,52 @@ def entries(catalog):
             raise ValueError(f"Invalid or duplicate name: {name}")
         seen.add(name)
         source = item["source"]
-        expected = {"source", "url", "sha"}
-        if source.get("source") == "git-subdir":
-            expected.add("path")
-        if set(source) != expected:
+        fields = {"type", "url", "commit"}
+        if not fields <= set(source) <= fields | {"path"}:
             raise ValueError(f"{name}: unexpected or missing source fields")
         if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+\.git", source["url"]):
             raise ValueError(f"{name}: expected a GitHub HTTPS repository URL")
-        if source["source"] not in {"url", "git-subdir"} or not re.fullmatch(r"[a-f0-9]{40}", source["sha"]):
+        if source["type"] != "git" or not re.fullmatch(r"[a-f0-9]{40}", source["commit"]):
             raise ValueError(f"{name}: expected a pinned Git source")
-        if source["source"] == "git-subdir":
+        if "path" in source:
             path = source["path"]
             if any(p in {"", ".", ".."} for p in path.split("/")) or "\\" in path:
                 raise ValueError(f"{name}: invalid repository subdirectory")
         if not item["description"].strip() or not item["license"].strip():
             raise ValueError(f"{name}: description and upstream license required")
-        if set(item) - {"name", "description", "license", "source", "skills", "strict"}:
+        if set(item) != {"name", "description", "license", "source", "kind"}:
             raise ValueError(f"{name}: unexpected entry field")
-        if ("skills" in item or "strict" in item) and (item.get("skills") != ["./SKILL.md"] or item.get("strict") is not False):
-            raise ValueError(f"{name}: bare skills require strict=false and ./SKILL.md")
+        if item["kind"] not in {"plugin", "skill"}:
+            raise ValueError(f"{name}: expected plugin or skill")
     return plugins
+
+
+def legacy_catalog(catalog, plugins):
+    result = []
+    for item in plugins:
+        git = item["source"]
+        source = {"source": "git-subdir" if "path" in git else "url", "url": git["url"]}
+        if "path" in git:
+            source["path"] = git["path"]
+        source["sha"] = git["commit"]
+        entry = {key: item[key] for key in ("name", "description", "license")}
+        entry["source"] = source
+        if item["kind"] == "skill":
+            entry.update(strict=False, skills=["./SKILL.md"])
+        result.append(entry)
+    return {"name": catalog["name"], "owner": catalog["owner"], "plugins": result}
 
 
 def verify_upstream(item):
     source = item["source"]
     repository = source["url"][len("https://github.com/"):-len(".git")]
     directory = source.get("path", "").strip("/")
-    files = ["SKILL.md"] if item.get("skills") else [
+    files = ["SKILL.md"] if item["kind"] == "skill" else [
         ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "plugin.json"
     ]
     for filename in files:
         path = "/".join(part for part in (directory, filename) if part)
-        url = f"https://raw.githubusercontent.com/{repository}/{source['sha']}/{quote(path)}"
+        url = f"https://raw.githubusercontent.com/{repository}/{source['commit']}/{quote(path)}"
         try:
             with urlopen(url, timeout=30) as response:
                 if not response.read(1):
@@ -83,9 +104,9 @@ def update_readme(plugins):
         repo = source["url"].removesuffix(".git")
         owner_repo = repo.removeprefix("https://github.com/")
         subdir = quote(source.get("path", "").strip("/"))
-        link = f"{repo}/tree/{source['sha']}" + (f"/{subdir}" if subdir else "")
+        link = f"{repo}/tree/{source['commit']}" + (f"/{subdir}" if subdir else "")
         name = item["name"]
-        kind = "Skill" if "skills" in item else "插件"
+        kind = "Skill" if item["kind"] == "skill" else "插件"
         description = escape(" ".join(item["description"].split())).replace("|", "&#124;")
         download = f"https://github.com/dengdai68/Baton-Marketplace/releases/download/catalog/{name}.zip"
         lines.append(f"| **{name}** | {kind} | {description} | [{owner_repo}]({link}) | [下载 ZIP]({download}) |")
@@ -98,6 +119,7 @@ def main():
     parser.add_argument("--verify-upstream", action="store_true", help="check each new or changed entry point on GitHub")
     parser.add_argument("--previous", type=Path, help="previous manifest for incremental verification")
     parser.add_argument("--readme", action="store_true", help="refresh the public catalog table in README.md")
+    parser.add_argument("--write-legacy", action="store_true", help="regenerate the manifest read by earlier Baton clients")
     args = parser.parse_args()
     output = args.output
     manifest = (ROOT / MANIFEST).read_bytes()
@@ -105,10 +127,17 @@ def main():
         raise ValueError("Catalog exceeds Baton's 1 MiB manifest limit")
     catalog = json.loads(manifest)
     plugins = entries(catalog)
+    legacy = ROOT / LEGACY_MANIFEST
+    expected_legacy = json_text(legacy_catalog(catalog, plugins))
+    if args.write_legacy:
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_text(expected_legacy, encoding="utf-8")
+    elif not legacy.is_file() or legacy.read_text(encoding="utf-8") != expected_legacy:
+        raise ValueError("Legacy manifest is out of date. Run python3 tools/catalog.py --write-legacy")
     if args.readme:
         update_readme(plugins)
     if args.verify_upstream:
-        previous = json.loads(args.previous.read_bytes())["plugins"] if args.previous else []
+        previous = entries(json.loads(args.previous.read_bytes())) if args.previous else []
         by_name = {item["name"]: item for item in previous}
         for item in plugins:
             if item != by_name.get(item["name"]):
@@ -117,10 +146,10 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         for item in plugins:
             name = item["name"]
-            single = {**catalog, "plugins": [item]}
+            single = {**catalog, "entries": [item]}
             with zipfile.ZipFile(output / f"{name}.zip", "w") as archive:
-                member = zipfile.ZipInfo(f"{name}/{MANIFEST}")
-                archive.writestr(member, json.dumps(single, ensure_ascii=False, indent=2) + "\n")
+                archive.writestr(zipfile.ZipInfo(f"{name}/{MANIFEST}"), json_text(single))
+                archive.writestr(zipfile.ZipInfo(f"{name}/{LEGACY_MANIFEST}"), json_text(legacy_catalog(catalog, [item])))
     print(f"{len(plugins)} registered extensions")
 
 

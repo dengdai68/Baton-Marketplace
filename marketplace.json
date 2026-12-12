@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "name": "baton-marketplace",
+  "description": "Baton 公共插件与 Agent Skill 市场",
+  "owner": {
+    "name": "Baton"
+  },
+  "entries": [
+    {
+      "name": "airtable-overview",
+      "kind": "skill",
+      "description": "理解 Airtable 的数据模型、表、视图和自动化。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable/skills/airtable-overview"
+      }
+    },
+    {
+      "name": "brand-guidelines",
+      "kind": "skill",
+      "description": "为文档和演示应用 Anthropic 的品牌配色与字体。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/brand-guidelines"
+      }
+    },
+    {
+      "name": "frontend-design",
+      "kind": "plugin",
+      "description": "使用 Anthropic 的前端设计插件实现用户界面。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "commit": "97d48671a0c2549d39b604f82d76fbd4e73e9d6a",
+        "path": "plugins/frontend-design"
+      }
+    },
+    {
+      "name": "pdf",
+      "kind": "skill",
+      "description": "提取 PDF 的文本和表格，合并、拆分页面，或为扫描件添加文字识别。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/pdf"
+      }
+    },
+    {
+      "name": "docx",
+      "kind": "skill",
+      "description": "创建和编辑 Word 文件，处理标题、表格、批注及修订。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/docx"
+      }
+    },
+    {
+      "name": "pptx",
+      "kind": "skill",
+      "description": "创建或修改 PowerPoint 幻灯片，调整版式并检查导出效果。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/pptx"
+      }
+    },
+    {
+      "name": "xlsx",
+      "kind": "skill",
+      "description": "清洗电子表格数据，编写公式并生成图表。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/xlsx"
+      }
+    },
+    {
+      "name": "algorithmic-art",
+      "kind": "skill",
+      "description": "使用 p5.js 和可复现的随机参数创作交互式生成艺术。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/algorithmic-art"
+      }
+    },
+    {
+      "name": "canvas-design",
+      "kind": "skill",
+      "description": "设计可导出为 PNG 或 PDF 的海报和静态视觉作品。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/canvas-design"
+      }
+    },
+    {
+      "name": "theme-factory",
+      "kind": "skill",
+      "description": "为演示文稿、报告和网页选择统一的配色与字体。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/theme-factory"
+      }
+    },
+    {
+      "name": "internal-comms",
+      "kind": "skill",
+      "description": "起草项目进展、内部简报、常见问题和团队公告。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/internal-comms"
+      }
+    },
+    {
+      "name": "slack-gif-creator",
+      "kind": "skill",
+      "description": "制作适合在 Slack 中使用的短动画 GIF。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/slack-gif-creator"
+      }
+    },
+    {
+      "name": "skill-creator",
+      "kind": "skill",
+      "description": "编写、测试和改进 Agent Skill。",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills.git",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/skill-creator"
+      }
+    },
+    {
+      "name": "brainstorming",
+      "kind": "skill",
+      "description": "把需求讨论整理成可评审的设计方案。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/brainstorming"
+      }
+    },
+    {
+      "name": "writing-plans",
+      "kind": "skill",
+      "description": "将设计拆成有验收条件的实现步骤。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/writing-plans"
+      }
+    },
+    {
+      "name": "test-driven-development",
+      "kind": "skill",
+      "description": "先写失败用例，再实现功能并重构。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/test-driven-development"
+      }
+    },
+    {
+      "name": "systematic-debugging",
+      "kind": "skill",
+      "description": "逐步缩小故障范围，定位根因并验证修复。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/systematic-debugging"
+      }
+    },
+    {
+      "name": "receiving-code-review",
+      "kind": "skill",
+      "description": "核实代码评审意见，决定修改并验证结果。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/receiving-code-review"
+      }
+    },
+    {
+      "name": "requesting-code-review",
+      "kind": "skill",
+      "description": "准备变更背景、提交范围和代码评审请求。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/requesting-code-review"
+      }
+    },
+    {
+      "name": "using-git-worktrees",
+      "kind": "skill",
+      "description": "用 Git worktree 为独立开发任务准备工作目录。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/using-git-worktrees"
+      }
+    },
+    {
+      "name": "verification-before-completion",
+      "kind": "skill",
+      "description": "在提交成果前执行验证命令并核对结果。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers.git",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "path": "skills/verification-before-completion"
+      }
+    },
+    {
+      "name": "expo-animation",
+      "kind": "skill",
+      "description": "为 React Native 和 Expo 界面设计手势、转场和动画。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-animation"
+      }
+    },
+    {
+      "name": "expo-router",
+      "kind": "skill",
+      "description": "组织 Expo 应用的文件路由、导航和深层链接。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-router"
+      }
+    },
+    {
+      "name": "expo-native-ui",
+      "kind": "skill",
+      "description": "使用 Expo Router 构建原生移动界面。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-native-ui"
+      }
+    },
+    {
+      "name": "expo-data-fetching",
+      "kind": "skill",
+      "description": "在 Expo 应用中处理网络请求、缓存和错误。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-data-fetching"
+      }
+    },
+    {
+      "name": "expo-dom",
+      "kind": "skill",
+      "description": "用 Expo DOM 组件在原生应用中复用 Web 界面。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-dom"
+      }
+    },
+    {
+      "name": "expo-project-structure",
+      "kind": "skill",
+      "description": "规划 Expo 项目的目录与模块布局。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo/skills/expo-project-structure"
+      }
+    },
+    {
+      "name": "airtable-filters",
+      "kind": "skill",
+      "description": "构造 Airtable 查询筛选条件。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable/skills/airtable-filters"
+      }
+    },
+    {
+      "name": "marketing-ops",
+      "kind": "skill",
+      "description": "在 Airtable 中管理营销活动、内容日历和创意审批。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable/skills/marketing-ops"
+      }
+    },
+    {
+      "name": "product-ops",
+      "kind": "skill",
+      "description": "在 Airtable 中组织产品路线图、用户反馈和发布计划。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable/skills/product-ops"
+      }
+    },
+    {
+      "name": "sales-ops",
+      "kind": "skill",
+      "description": "在 Airtable 中管理销售线索、客户关系和续约流程。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable/skills/sales-ops"
+      }
+    },
+    {
+      "name": "expo",
+      "kind": "plugin",
+      "description": "成套安装 Expo 官方插件，用于移动应用开发、构建、发布与维护。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/expo/skills.git",
+        "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+        "path": "plugins/expo"
+      }
+    },
+    {
+      "name": "airtable",
+      "kind": "plugin",
+      "description": "成套安装 Airtable 官方插件，用于表格查询和产品、营销、销售运营。",
+      "license": "MIT",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Airtable/skills.git",
+        "commit": "812ee67f1fd3d76fb45ff8df40afaa0448602ba8",
+        "path": "plugins/airtable"
+      }
+    }
+  ]
+}
