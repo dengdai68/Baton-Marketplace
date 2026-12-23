@@ -6,7 +6,14 @@
 
 ## 远程 MCP
 
-在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。首次连接时按服务要求完成浏览器授权。服务文档见 [Pixso](https://pixso.cn/pixso-mcp/)、[Figma](https://developers.figma.com/docs/figma-mcp-server/)、[Notion](https://developers.notion.com/guides/mcp/get-started-with-mcp) 和 [Linear](https://linear.app/docs/mcp)。
+在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。“免登录可用”表示收录时可匿名读取工具列表，实际调用可能有额外限制。其他服务需登录或提供访问令牌。具体权限和用量限制以服务商为准。下列链接指向服务文档。
+
+- 搜索与代码阅读：[context7](https://context7.com/docs/clients/claude-code)、[deepwiki](https://mcp.deepwiki.com/)、[exa](https://exa.ai/mcp)、[hugging-face](https://huggingface.co/docs/hub/en/agents-mcp)、[tavily](https://docs.tavily.com/documentation/mcp)
+- 官方技术文档：[openai-docs](https://developers.openai.com/learn/docs-mcp)、[microsoft-learn](https://learn.microsoft.com/en-us/training/support/mcp)、[aws-knowledge](https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server)、[cloudflare-docs](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
+- 设计与协作：[Pixso](https://pixso.cn/pixso-mcp/)、[Figma](https://developers.figma.com/docs/figma-mcp-server/)、[Notion](https://developers.notion.com/guides/mcp/get-started-with-mcp)、[Linear](https://linear.app/docs/mcp)、[github](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server)、[atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/)、[asana](https://developers.asana.com/docs/using-asanas-mcp-server)、[miro](https://developers.miro.com/docs/connecting-to-miro-mcp)
+- 部署与监控：[sentry](https://mcp.sentry.dev/)、[vercel](https://vercel.com/docs/agent-resources/vercel-mcp)、[netlify](https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/)、[cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
+- 数据库与分析：[supabase](https://supabase.com/docs/guides/ai-tools/mcp)、[neon](https://neon.com/docs/ai/neon-mcp-server)、[posthog](https://posthog.com/docs/model-context-protocol)
+- 客服与支付：[intercom](https://developers.intercom.com/docs/guides/mcp)、[stripe](https://docs.stripe.com/mcp)
 
 [mcps.json](mcps.json) 单独维护远程服务。每项只登记唯一名称、说明和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
 

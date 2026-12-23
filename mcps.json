@@ -20,6 +20,116 @@
       "name": "linear",
       "description": "查询和管理 Linear 项目与问题。",
       "url": "https://mcp.linear.app/mcp"
+    },
+    {
+      "name": "context7",
+      "description": "免登录可用 · 按库名和版本查询开发文档、API 用法与代码示例。",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    {
+      "name": "deepwiki",
+      "description": "免登录可用 · 阅读公开 GitHub 仓库的架构文档，针对源码提问。",
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    {
+      "name": "exa",
+      "description": "免登录可用 · 搜索网页，查找技术资料、代码示例与公司信息。",
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    {
+      "name": "hugging-face",
+      "description": "免登录可用 · 在 Hugging Face 搜索模型、数据集、论文和 Spaces。",
+      "url": "https://huggingface.co/mcp"
+    },
+    {
+      "name": "openai-docs",
+      "description": "免登录可用 · 搜索 OpenAI 开发文档，查阅 API 参数、SDK 示例与接入指南。",
+      "url": "https://developers.openai.com/mcp"
+    },
+    {
+      "name": "microsoft-learn",
+      "description": "免登录可用 · 检索 Microsoft Learn 中的 Azure、.NET 和其他微软技术文档。",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    {
+      "name": "aws-knowledge",
+      "description": "免登录可用 · 查询 AWS 云服务文档、架构指南和最佳实践。",
+      "url": "https://knowledge-mcp.global.api.aws"
+    },
+    {
+      "name": "cloudflare-docs",
+      "description": "免登录可用 · 搜索 Cloudflare 官方文档，查询 Workers、R2 和网络配置。",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    {
+      "name": "github",
+      "description": "需要授权 · 搜索 GitHub 代码，查看和管理 Issue 与 Pull Request。部分客户端需手动配置访问令牌。",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    {
+      "name": "atlassian",
+      "description": "需要授权 · 查询与更新 Jira 工单，搜索和编辑 Confluence 页面。",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    {
+      "name": "asana",
+      "description": "需要授权 · 管理 Asana 项目与任务，跟进负责人、截止日期和评论。",
+      "url": "https://mcp.asana.com/v2/mcp"
+    },
+    {
+      "name": "miro",
+      "description": "需要授权 · 读取 Miro 协作白板，整理便利贴和绘制图表。",
+      "url": "https://mcp.miro.com/"
+    },
+    {
+      "name": "sentry",
+      "description": "需要授权 · 排查 Sentry 异常，查看错误堆栈和受影响的版本。",
+      "url": "https://mcp.sentry.dev/mcp"
+    },
+    {
+      "name": "vercel",
+      "description": "需要授权 · 查询 Vercel 项目、部署状态与运行日志，排查发布问题。",
+      "url": "https://mcp.vercel.com"
+    },
+    {
+      "name": "netlify",
+      "description": "需要授权 · 管理 Netlify 站点，查看部署记录和构建日志。",
+      "url": "https://mcp.netlify.com/mcp"
+    },
+    {
+      "name": "cloudflare",
+      "description": "需要授权 · 通过 Cloudflare API 查询和管理域名、DNS 记录和 Workers。",
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    {
+      "name": "supabase",
+      "description": "需要授权 · 查看 Supabase 项目与 PostgreSQL 表结构，执行 SQL 和管理迁移。",
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    {
+      "name": "neon",
+      "description": "需要授权 · 管理 Neon PostgreSQL 数据库分支，查询表结构和执行 SQL。",
+      "url": "https://mcp.neon.tech/mcp"
+    },
+    {
+      "name": "posthog",
+      "description": "需要授权 · 查询 PostHog 产品分析数据，查看用户事件和功能开关。",
+      "url": "https://mcp.posthog.com/mcp"
+    },
+    {
+      "name": "intercom",
+      "description": "需要授权 · 检索 Intercom 客服对话与联系人，跟进客户反馈。",
+      "url": "https://mcp.intercom.com/mcp"
+    },
+    {
+      "name": "stripe",
+      "description": "需要授权 · 查询 Stripe 客户、付款和订阅，管理账单与支付链接。",
+      "url": "https://mcp.stripe.com"
+    },
+    {
+      "name": "tavily",
+      "description": "需要授权 · 用 Tavily 搜索互联网、提取网页正文和抓取站点内容。",
+      "url": "https://mcp.tavily.com/mcp"
     }
   ]
 }
