@@ -130,6 +130,14 @@ def validate_mcps():
         if not re.fullmatch(r"https://[^/?#@\s]+(?:/[^?#\s]*)?", url) or not urlsplit(url).hostname:
             raise ValueError("Expected public HTTPS endpoint")
         names.add(name)
+    providers = data.get("oauthProviders", {})
+    endpoints = {item["name"]: item["url"] for item in data["entries"]}
+    if not isinstance(providers, dict) or any(
+        provider != "github-device" or endpoints.get(name) not in
+        ("https://api.githubcopilot.com/mcp", "https://api.githubcopilot.com/mcp/")
+        for name, provider in providers.items()
+    ):
+        raise ValueError("Invalid MCP OAuth provider binding")
     print(f"{len(names)} registered MCP servers")
 
 

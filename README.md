@@ -28,7 +28,7 @@
 - 数据库与分析：[supabase](https://supabase.com/docs/guides/ai-tools/mcp)、[neon](https://neon.com/docs/ai/neon-mcp-server)、[posthog](https://posthog.com/docs/model-context-protocol)
 - 客服与支付：[intercom](https://developers.intercom.com/docs/guides/mcp)、[stripe](https://docs.stripe.com/mcp)
 
-[mcps.json](mcps.json) 单独维护远程服务。每项只登记唯一名称、说明和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
+[mcps.json](mcps.json) 单独维护远程服务。顶层 `oauthProviders` 按条目名称声明预置授权方式。`github-device` 仅用于 GitHub 官方 MCP 地址。客户端验证地址并提供公开 Client ID，目录不提供授权端点、密钥或令牌。每项只登记唯一名称、说明和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
 
 <!-- catalog:start -->
 

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "oauthProviders": {"github": "github-device"},
   "entries": [
     {
       "name": "pixso-oauth-mcp",
@@ -153,7 +154,7 @@
     },
     {
       "name": "github",
-      "description": "需要授权 · 搜索 GitHub 代码，查看和管理 Issue 与 Pull Request。部分客户端需手动配置访问令牌。",
+      "description": "需要授权 · GitHub 设备码登录，查询公开代码、Issue 和 Pull Request。私有仓库可单独配置访问令牌。",
       "url": "https://api.githubcopilot.com/mcp/"
     },
     {
