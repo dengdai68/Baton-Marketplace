@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "name": "pixso-oauth-mcp",
+      "description": "连接 Pixso，读取设计稿与组件信息。",
+      "url": "https://pixso.cn/mcp"
+    },
+    {
+      "name": "figma",
+      "description": "连接 Figma，获取设计上下文和界面截图。",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    {
+      "name": "notion",
+      "description": "搜索和编辑 Notion 工作区中的页面。",
+      "url": "https://mcp.notion.com/mcp"
+    },
+    {
+      "name": "linear",
+      "description": "查询和管理 Linear 项目与问题。",
+      "url": "https://mcp.linear.app/mcp"
+    }
+  ]
+}

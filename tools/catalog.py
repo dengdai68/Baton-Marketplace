@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import urlopen
 import zipfile
 
@@ -113,7 +113,28 @@ def update_readme(plugins):
     path.write_text(before + start + "\n\n" + "\n".join(lines) + "\n\n" + end + after, encoding="utf-8")
 
 
+def validate_mcps():
+    raw = (ROOT / "mcps.json").read_bytes()
+    if len(raw) > 1024 * 1024:
+        raise ValueError("MCP manifest exceeds 1 MiB")
+    data = json.loads(raw)
+    if data.get("schemaVersion") != 1 or not isinstance(data.get("entries"), list):
+        raise ValueError("Invalid MCP manifest")
+    names = set()
+    for item in data["entries"]:
+        if set(item) != {"name", "description", "url"} or not all(isinstance(v, str) for v in item.values()):
+            raise ValueError("Expected MCP name, description and URL only")
+        name, url = item["name"], item["url"]
+        if name in names or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", name) or len(item["description"]) > 500:
+            raise ValueError("Invalid or duplicate MCP name or description")
+        if not re.fullmatch(r"https://[^/?#@\s]+(?:/[^?#\s]*)?", url) or not urlsplit(url).hostname:
+            raise ValueError("Expected public HTTPS endpoint")
+        names.add(name)
+    print(f"{len(names)} registered MCP servers")
+
+
 def main():
+    validate_mcps()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write individual install ZIPs to this directory")
     parser.add_argument("--verify-upstream", action="store_true", help="check each new or changed entry point on GitHub")

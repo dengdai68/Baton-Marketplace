@@ -1,8 +1,14 @@
 # Baton Marketplace
 
-[Baton](https://github.com/dengdai68/Baton) 的公共插件与 Agent Skill 目录。根目录的 [marketplace.json](marketplace.json) 是 Baton 市场清单。每条登记指向作者仓库中的一个固定 Git 提交。安装、员工分配和目标 Runtime 的兼容性检查由 Baton 处理。
+[Baton](https://github.com/dengdai68/Baton) 的公共插件、Agent Skill 与 MCP 目录。根目录的 [marketplace.json](marketplace.json) 是 Baton 市场清单。每条登记指向作者仓库中的一个固定 Git 提交。安装、员工分配和目标 Runtime 的兼容性检查由 Baton 处理。
 
 选好条目后点 **下载 ZIP**，解压，再到 Baton 的 **插件市场 → 安装插件 → 本地目录** 选择解压出的目录。首次安装时 Baton 会从上游获取固定版本的文件。
+
+## 远程 MCP
+
+在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。首次连接时按服务要求完成浏览器授权。服务文档见 [Pixso](https://pixso.cn/pixso-mcp/)、[Figma](https://developers.figma.com/docs/figma-mcp-server/)、[Notion](https://developers.notion.com/guides/mcp/get-started-with-mcp) 和 [Linear](https://linear.app/docs/mcp)。
+
+[mcps.json](mcps.json) 单独维护远程服务。每项只登记唯一名称、说明和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
 
 <!-- catalog:start -->
 
