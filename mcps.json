@@ -3,13 +3,103 @@
   "entries": [
     {
       "name": "pixso-oauth-mcp",
-      "description": "连接 Pixso，读取设计稿与组件信息。",
+      "description": "设计与原型 · 连接 Pixso，读取设计稿与组件信息。",
       "url": "https://pixso.cn/mcp"
     },
     {
       "name": "figma",
-      "description": "连接 Figma，获取设计上下文和界面截图。",
+      "description": "设计与原型 · 连接 Figma，获取设计上下文和界面截图。",
       "url": "https://mcp.figma.com/mcp"
+    },
+    {
+      "name": "canva",
+      "description": "需要授权 · 设计与原型 · 在 Canva 中查找模板、创建海报和编辑演示文稿。",
+      "url": "https://mcp.canva.com/mcp"
+    },
+    {
+      "name": "magicpath",
+      "description": "需要授权 · 设计与原型 · 用文字生成和迭代 UI 页面、交互原型与组件。",
+      "url": "https://api.magicpath.ai/mcp"
+    },
+    {
+      "name": "picsart",
+      "description": "需要授权 · 设计与原型 · 生成和编辑图片，处理背景、尺寸与视觉效果。",
+      "url": "https://api.picsart.com/gen-ai/mcp"
+    },
+    {
+      "name": "icons8",
+      "description": "需要授权 · 设计与原型 · 按关键词和风格查找图标、插画与图片素材。",
+      "url": "https://mcp.icons8.com/mcp/"
+    },
+    {
+      "name": "lottiefiles",
+      "description": "需要授权 · 设计与原型 · 检索 Lottie 动画素材并获取预览和资源链接。",
+      "url": "https://mcp.lottiefiles.com/mcp"
+    },
+    {
+      "name": "lottiefiles-creator",
+      "description": "需要授权 · 设计与原型 · 在 Lottie Creator 中制作动画，调整图层和关键帧。",
+      "url": "https://creator.mcp.lottiefiles.com/mcp"
+    },
+    {
+      "name": "spline",
+      "description": "需要授权 · 设计与原型 · 创建和编辑三维场景、物体与材质。",
+      "url": "https://mcp.spline.design/mcp"
+    },
+    {
+      "name": "webflow",
+      "description": "需要授权 · 设计与原型 · 查询网站结构，编辑页面与 CMS 内容。",
+      "url": "https://mcp.webflow.com/mcp"
+    },
+    {
+      "name": "wix",
+      "description": "需要授权 · 设计与原型 · 构建 Wix 网站，查询站点数据和开发文档。",
+      "url": "https://mcp.wix.com/mcp"
+    },
+    {
+      "name": "excalidraw",
+      "description": "免登录可用 · 设计与原型 · 绘制手绘风格的架构图、流程图和草图。",
+      "url": "https://mcp.excalidraw.com/mcp"
+    },
+    {
+      "name": "excalidraw-plus",
+      "description": "需要授权 · 设计与原型 · 访问 Excalidraw+ 团队工作区中保存的图纸。",
+      "url": "https://api.excalidraw.com/api/v1/mcp"
+    },
+    {
+      "name": "tldraw",
+      "description": "需要授权 · 设计与原型 · 在交互白板上绘制草图、图形和连接线。",
+      "url": "https://mcp.tldraw.com/mcp"
+    },
+    {
+      "name": "mermaid",
+      "description": "需要授权 · 设计与原型 · 使用 Mermaid 语法创建流程图、时序图和架构图。",
+      "url": "https://mcp.mermaid.ai/mcp"
+    },
+    {
+      "name": "eraser",
+      "description": "需要授权 · 设计与原型 · 根据代码或文字生成技术架构图与流程图。",
+      "url": "https://app.eraser.io/api/mcp"
+    },
+    {
+      "name": "biorender",
+      "description": "需要授权 · 设计与原型 · 创建生命科学插图，整理科研图示和实验流程。",
+      "url": "https://mcp.services.biorender.com/mcp"
+    },
+    {
+      "name": "gamma",
+      "description": "需要授权 · 设计与原型 · 根据大纲生成演示文稿、文档和网页。",
+      "url": "https://mcp.gamma.app/mcp"
+    },
+    {
+      "name": "pitch",
+      "description": "需要授权 · 设计与原型 · 查询和制作 Pitch 演示文稿与幻灯片。",
+      "url": "https://mcp.pitch.com/mcp"
+    },
+    {
+      "name": "nuxt-ui",
+      "description": "免登录可用 · 设计与原型 · 查找 Nuxt UI 组件、示例、主题与布局模板。",
+      "url": "https://ui.nuxt.com/mcp"
     },
     {
       "name": "notion",
@@ -130,6 +220,286 @@
       "name": "tavily",
       "description": "需要授权 · 用 Tavily 搜索互联网、提取网页正文和抓取站点内容。",
       "url": "https://mcp.tavily.com/mcp"
+    },
+    {
+      "name": "higgsfield",
+      "description": "需要授权 · 视频与媒体 · 根据提示词制作图片、视频和镜头效果。",
+      "url": "https://mcp.higgsfield.ai/mcp"
+    },
+    {
+      "name": "heygen",
+      "description": "需要授权 · 视频与媒体 · 使用数字人、脚本与配音生成视频。",
+      "url": "https://mcp.heygen.com/mcp"
+    },
+    {
+      "name": "cloudinary-assets",
+      "description": "需要授权 · 视频与媒体 · 搜索、上传和组织 Cloudinary 图片与视频资产。",
+      "url": "https://asset-management.mcp.cloudinary.com/mcp"
+    },
+    {
+      "name": "cloudinary-analysis",
+      "description": "需要授权 · 视频与媒体 · 分析媒体内容，识别画面信息与标签。",
+      "url": "https://analysis.mcp.cloudinary.com/mcp"
+    },
+    {
+      "name": "cloudinary-video",
+      "description": "需要授权 · 视频与媒体 · 处理视频，生成适合不同平台的裁剪和转码版本。",
+      "url": "https://video.mcp.cloudinary.com/mcp"
+    },
+    {
+      "name": "imagekit",
+      "description": "免登录可用 · 视频与媒体 · 查询 ImageKit 文档并生成图片变换参数。",
+      "url": "https://devtools-mcp.imagekit.io/mcp"
+    },
+    {
+      "name": "airtable",
+      "description": "需要授权 · 办公与协作 · 查询和更新多维表格中的数据表、字段和记录。",
+      "url": "https://mcp.airtable.com/mcp"
+    },
+    {
+      "name": "clickup",
+      "description": "需要授权 · 办公与协作 · 创建任务，维护清单、负责人和进度。",
+      "url": "https://mcp.clickup.com/mcp"
+    },
+    {
+      "name": "monday",
+      "description": "需要授权 · 办公与协作 · 查询和更新 monday.com 工作看板、项目和任务。",
+      "url": "https://mcp.monday.com/mcp"
+    },
+    {
+      "name": "todoist",
+      "description": "需要授权 · 办公与协作 · 管理待办事项、项目、优先级和截止日期。",
+      "url": "https://ai.todoist.net/mcp"
+    },
+    {
+      "name": "dropbox",
+      "description": "需要授权 · 办公与协作 · 查找云盘文件、整理文件夹和共享文档。",
+      "url": "https://mcp.dropbox.com/mcp"
+    },
+    {
+      "name": "docusign",
+      "description": "需要授权 · 办公与协作 · 管理电子签署文档，跟进签名请求和签署状态。",
+      "url": "https://mcp.docusign.com/mcp"
+    },
+    {
+      "name": "zoom",
+      "description": "需要授权 · 办公与协作 · 查询 Zoom 会议、录制内容与会议摘要。",
+      "url": "https://mcp.zoom.us/mcp/zoom/streamable"
+    },
+    {
+      "name": "granola",
+      "description": "需要授权 · 办公与协作 · 搜索会议笔记，提取决定和待办事项。",
+      "url": "https://mcp.granola.ai/mcp"
+    },
+    {
+      "name": "fireflies",
+      "description": "需要授权 · 办公与协作 · 查找会议转写、发言内容、摘要与行动项。",
+      "url": "https://api.fireflies.ai/mcp"
+    },
+    {
+      "name": "otter",
+      "description": "需要授权 · 办公与协作 · 搜索会议记录、对话转写和要点。",
+      "url": "https://mcp.otter.ai/mcp"
+    },
+    {
+      "name": "readwise",
+      "description": "需要授权 · 办公与协作 · 检索阅读笔记、文章和书籍高亮。",
+      "url": "https://mcp2.readwise.io/mcp"
+    },
+    {
+      "name": "gitlab",
+      "description": "需要授权 · 开发与部署 · 查看代码、合并请求、Issue 和 CI 流水线。",
+      "url": "https://gitlab.com/api/v4/mcp"
+    },
+    {
+      "name": "circleci",
+      "description": "需要授权 · 开发与部署 · 查询持续集成任务、测试结果和失败日志。",
+      "url": "https://mcp.circleci.com/v1/mcp"
+    },
+    {
+      "name": "postman",
+      "description": "需要授权 · 开发与部署 · 管理 API 集合、工作区、请求和测试。",
+      "url": "https://mcp.postman.com/mcp"
+    },
+    {
+      "name": "jam",
+      "description": "需要授权 · 开发与部署 · 查看缺陷录屏、控制台日志与网络请求。",
+      "url": "https://mcp.jam.dev/mcp"
+    },
+    {
+      "name": "replit",
+      "description": "需要授权 · 开发与部署 · 根据需求创建和修改应用，跟进构建进度。",
+      "url": "https://mcp.replit.com/server/mcp"
+    },
+    {
+      "name": "expo",
+      "description": "需要授权 · 开发与部署 · 查询 React Native 开发文档，管理应用构建。",
+      "url": "https://mcp.expo.dev/mcp"
+    },
+    {
+      "name": "digitalocean",
+      "description": "需要授权 · 开发与部署 · 管理云服务器、应用部署与云资源。",
+      "url": "https://mcp.digitalocean.com/mcp"
+    },
+    {
+      "name": "render",
+      "description": "需要授权 · 开发与部署 · 查看服务、部署记录和运行日志。",
+      "url": "https://mcp.render.com/mcp"
+    },
+    {
+      "name": "datadog",
+      "description": "需要授权 · 开发与部署 · 查询指标、日志、链路和告警，定位运行异常。",
+      "url": "https://mcp.datadoghq.com/v1/mcp"
+    },
+    {
+      "name": "grafana",
+      "description": "需要授权 · 开发与部署 · 查询 Grafana Cloud 仪表盘、指标和日志。",
+      "url": "https://mcp.grafana.com/mcp"
+    },
+    {
+      "name": "elastic",
+      "description": "需要授权 · 开发与部署 · 访问 Elastic 服务，检索和分析索引数据。",
+      "url": "https://mcp.elastic.co/mcp"
+    },
+    {
+      "name": "mapbox",
+      "description": "需要授权 · 开发与部署 · 搜索地点、转换地址坐标和规划地图路线。",
+      "url": "https://mcp.mapbox.com/mcp"
+    },
+    {
+      "name": "clerk",
+      "description": "免登录可用 · 开发与部署 · 查询身份认证组件、SDK 示例与用户管理工具。",
+      "url": "https://mcp.clerk.com/mcp"
+    },
+    {
+      "name": "better-auth",
+      "description": "免登录可用 · 开发与部署 · 搜索认证框架文档，查看登录与会话配置。",
+      "url": "https://mcp.better-auth.com/mcp"
+    },
+    {
+      "name": "google-developer-knowledge",
+      "description": "免登录可用 · 开发与部署 · 查询 Google 开发者文档和 API 示例，调用可能需要密钥。",
+      "url": "https://developerknowledge.googleapis.com/mcp"
+    },
+    {
+      "name": "astro-docs",
+      "description": "免登录可用 · 开发与部署 · 搜索 Astro 框架文档和静态网站开发指南。",
+      "url": "https://mcp.docs.astro.build/mcp"
+    },
+    {
+      "name": "svelte",
+      "description": "免登录可用 · 开发与部署 · 查询 Svelte 和 SvelteKit 文档，检查组件代码。",
+      "url": "https://mcp.svelte.dev/mcp"
+    },
+    {
+      "name": "nuxt",
+      "description": "免登录可用 · 开发与部署 · 查询 Nuxt 框架文档、模块与示例项目。",
+      "url": "https://nuxt.com/mcp"
+    },
+    {
+      "name": "motherduck",
+      "description": "需要授权 · 数据与内容 · 查询云端 DuckDB 数据库，执行 SQL 分析。",
+      "url": "https://api.motherduck.com/mcp"
+    },
+    {
+      "name": "prisma",
+      "description": "需要授权 · 数据与内容 · 创建和管理 Prisma Postgres 数据库。",
+      "url": "https://mcp.prisma.io/mcp"
+    },
+    {
+      "name": "upstash",
+      "description": "需要授权 · 数据与内容 · 管理云端 Redis 数据库和缓存。",
+      "url": "https://mcp.upstash.com/mcp"
+    },
+    {
+      "name": "algolia",
+      "description": "需要授权 · 数据与内容 · 管理搜索索引、记录与检索配置。",
+      "url": "https://mcp.algolia.com/mcp"
+    },
+    {
+      "name": "amplitude",
+      "description": "需要授权 · 数据与内容 · 分析用户行为、产品事件、漏斗与留存。",
+      "url": "https://mcp.amplitude.com/mcp"
+    },
+    {
+      "name": "mixpanel",
+      "description": "需要授权 · 数据与内容 · 查询产品事件、用户分群和转化趋势。",
+      "url": "https://mcp.mixpanel.com/mcp"
+    },
+    {
+      "name": "statsig",
+      "description": "需要授权 · 数据与内容 · 管理功能开关、实验与指标配置。",
+      "url": "https://api.statsig.com/v3/mcp"
+    },
+    {
+      "name": "contentful",
+      "description": "需要授权 · 数据与内容 · 搜索和编辑 CMS 内容条目与媒体资产。",
+      "url": "https://mcp.contentful.com/mcp"
+    },
+    {
+      "name": "sanity",
+      "description": "需要授权 · 数据与内容 · 查询和编辑结构化内容与文档。",
+      "url": "https://mcp.sanity.io"
+    },
+    {
+      "name": "consensus",
+      "description": "需要授权 · 检索与研究 · 搜索学术论文，按研究证据梳理问题。",
+      "url": "https://mcp.consensus.app/mcp"
+    },
+    {
+      "name": "firecrawl",
+      "description": "免登录可用 · 检索与研究 · 搜索网页、提取正文和抓取站点内容。",
+      "url": "https://mcp.firecrawl.dev/v2/mcp"
+    },
+    {
+      "name": "apify",
+      "description": "需要授权 · 检索与研究 · 搜索并运行 Actor，获取网页数据集。",
+      "url": "https://mcp.apify.com/"
+    },
+    {
+      "name": "ahrefs",
+      "description": "需要授权 · 检索与研究 · 查询关键词、反向链接和网站自然搜索表现。",
+      "url": "https://api.ahrefs.com/mcp/mcp"
+    },
+    {
+      "name": "semrush",
+      "description": "需要授权 · 检索与研究 · 分析 SEO 关键词、竞争网站和域名表现。",
+      "url": "https://mcp.semrush.com/v2/mcp"
+    },
+    {
+      "name": "similarweb",
+      "description": "需要授权 · 检索与研究 · 比较网站访问量、流量来源与受众趋势。",
+      "url": "https://mcp.similarweb.com/mcp"
+    },
+    {
+      "name": "attio",
+      "description": "需要授权 · 客户与运营 · 管理 CRM 联系人、公司与商机记录。",
+      "url": "https://mcp.attio.com/mcp"
+    },
+    {
+      "name": "help-scout",
+      "description": "需要授权 · 客户与运营 · 检索客服邮箱、客户资料和支持工单。",
+      "url": "https://mcp.helpscout.net/mcp"
+    },
+    {
+      "name": "brevo",
+      "description": "需要授权 · 客户与运营 · 管理营销联系人、邮件活动和交易通知。",
+      "url": "https://mcp.brevo.com/v1/brevo/mcp"
+    },
+    {
+      "name": "mailerlite",
+      "description": "需要授权 · 客户与运营 · 管理订阅者、邮件分组和营销活动。",
+      "url": "https://mcp.mailerlite.com/mcp"
+    },
+    {
+      "name": "resend",
+      "description": "需要授权 · 客户与运营 · 处理事务邮件、发件域名和投递记录。",
+      "url": "https://mcp.resend.com/mcp"
+    },
+    {
+      "name": "paypal",
+      "description": "需要授权 · 客户与运营 · 查询支付交易、订单、发票与退款。",
+      "url": "https://mcp.paypal.com/mcp"
     }
   ]
 }

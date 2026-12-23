@@ -6,8 +6,21 @@
 
 ## 远程 MCP
 
-在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。“免登录可用”表示收录时可匿名读取工具列表，实际调用可能有额外限制。其他服务需登录或提供访问令牌。具体权限和用量限制以服务商为准。下列链接指向服务文档。
+在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。“免登录可用”表示收录时可匿名读取工具列表，实际调用可能有额外限制。其他服务需登录或提供访问令牌。具体权限和用量限制以服务商为准。可搜索“设计与原型”“视频与媒体”“免登录”等关键词。需要授权的服务可能要求 API 密钥、付费套餐或管理员批准。
 
+### 按用途查找新服务
+
+- **设计与原型**　canva、magicpath、picsart、icons8、lottiefiles、lottiefiles-creator、spline、webflow、wix、excalidraw、excalidraw-plus、tldraw、mermaid、eraser、biorender、gamma、pitch、nuxt-ui
+- **视频与媒体**　higgsfield、heygen、cloudinary-assets、cloudinary-analysis、cloudinary-video、imagekit
+- **办公与协作**　airtable、clickup、monday、todoist、dropbox、docusign、zoom、granola、fireflies、otter、readwise
+- **开发与部署**　gitlab、circleci、postman、jam、replit、expo、digitalocean、render、datadog、grafana、elastic、mapbox、clerk、better-auth、google-developer-knowledge、astro-docs、svelte、nuxt
+- **数据与内容**　motherduck、prisma、upstash、algolia、amplitude、mixpanel、statsig、contentful、sanity
+- **检索与研究**　consensus、firecrawl、apify、ahrefs、semrush、similarweb
+- **客户与运营**　attio、help-scout、brevo、mailerlite、resend、paypal
+
+### 常用服务文档
+
+- 创意工具：[Canva](https://github.com/openai/plugins/blob/main/plugins/canva/.mcp.json)、[Icons8](https://developers.icons8.com/docs/mcp)、[LottieFiles Creator](https://docs.lottiefiles.com/en/creator-mcp/quickstart)、[tldraw](https://mcp.tldraw.com/)、[Excalidraw+](https://plus.excalidraw.com/docs/mcp)、[Pitch](https://help.pitch.com/en/articles/16849368-an-overview-of-pitch-s-mcp)、[Cloudinary](https://cloudinary.com/documentation/cloudinary_llm_mcp)
 - 搜索与代码阅读：[context7](https://context7.com/docs/clients/claude-code)、[deepwiki](https://mcp.deepwiki.com/)、[exa](https://exa.ai/mcp)、[hugging-face](https://huggingface.co/docs/hub/en/agents-mcp)、[tavily](https://docs.tavily.com/documentation/mcp)
 - 官方技术文档：[openai-docs](https://developers.openai.com/learn/docs-mcp)、[microsoft-learn](https://learn.microsoft.com/en-us/training/support/mcp)、[aws-knowledge](https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server)、[cloudflare-docs](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
 - 设计与协作：[Pixso](https://pixso.cn/pixso-mcp/)、[Figma](https://developers.figma.com/docs/figma-mcp-server/)、[Notion](https://developers.notion.com/guides/mcp/get-started-with-mcp)、[Linear](https://linear.app/docs/mcp)、[github](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server)、[atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/)、[asana](https://developers.asana.com/docs/using-asanas-mcp-server)、[miro](https://developers.miro.com/docs/connecting-to-miro-mcp)
