@@ -4,6 +4,33 @@
 
 选好条目后点 **下载 ZIP**，解压，再到 Baton 的 **插件市场 → 安装插件 → 本地目录** 选择解压出的目录。首次安装时 Baton 会从上游获取固定版本的文件。
 
+## 本机 MCP
+
+在支持本机安装的 Baton 中打开 **MCP 市场 → 在线发现**，搜索 Obscura 并安装。首期支持 Apple Silicon Mac。安装后在员工或角色设置中选择它。各员工使用独立的身份目录，卸载会移除程序并保留登录数据。无需 Docker 或插件 ZIP。
+
+[Obscura 0.3.0](https://github.com/h4ckf0r0day/obscura/releases/tag/v0.3.0) 使用上游原生标准版。安装脚本核验压缩包 SHA-256 和两个程序的签名完整性。签名完整性不代表通过 Apple 公证。若 macOS 拦截，请核对来源及“系统设置 → 隐私与安全性”的提示，无法确认时停止安装。
+
+### 维护本机条目
+
+所有服务放在 `mcps.json` 的 `entries` 数组。远程使用 `type: "http"` 和 HTTPS 地址，旧条目可省略 type。stdio 可以直接运行已在系统 PATH 中的命令，也可先通过脚本安装依赖。
+
+```json
+[
+  {"name":"remote","type":"http","description":"远程","url":"https://example.org/mcp"},
+  {"name":"shared","type":"stdio","description":"共用命令","command":"example-mcp","args":["serve"]},
+  {"name":"example","type":"stdio","description":"分平台安装","version":"1.0.0",
+   "platform":{"darwin-arm64":{"path":"example-mac"},"linux":{"path":"example-linux"},"default":{"command":"example-mcp"}}}
+]
+```
+
+按服务端的系统和架构、系统、default 顺序匹配。无匹配方案时隐藏该条目。省略 platform 或填 null、空字符串、空对象时使用顶层方案。path 指向同一提交的 `local/<path>/`，省略时默认按服务名查找。脚本方案需要 /bin/sh，包含以下三个文件。
+
+- `install.sh` 由普通用户通过 /bin/sh 执行。脚本从固定的上游版本下载并校验归档，只向 BATON_INSTALL_DIR 解压列出的运行文件。标准输出仅返回配置。退出码 11、12、13、14 分别表示下载、摘要、解压、签名失败。
+- `mcp.json` 只声明一个同名 stdio 服务，命令为 start.sh，args 为字符串数组。
+- `start.sh` 在运行目录初始化身份并启动服务。HOME 和 BATON_DATA_DIR 指向员工独立的持久目录，探测使用隔离目录。脚本还可使用 BATON_OS、BATON_ARCH，安装时另有 BATON_PACKAGE_DIR。
+
+执行 `python3 tools/catalog.py` 检查目录和配置结构。无需维护 files 或 runtime 摘要表。脚本以普通用户权限运行。
+
 ## 远程 MCP
 
 在 Baton 的 **MCP 市场 → 在线发现** 中搜索服务，核对详情中的地址后安装。“免登录可用”表示收录时可匿名读取工具列表，实际调用可能有额外限制。其他服务需登录或提供访问令牌。具体权限和用量限制以服务商为准。可搜索“设计与原型”“视频与媒体”“免登录”等关键词。需要授权的服务可能要求 API 密钥、付费套餐或管理员批准。
@@ -28,7 +55,7 @@
 - 数据库与分析：[supabase](https://supabase.com/docs/guides/ai-tools/mcp)、[neon](https://neon.com/docs/ai/neon-mcp-server)、[posthog](https://posthog.com/docs/model-context-protocol)
 - 客服与支付：[intercom](https://developers.intercom.com/docs/guides/mcp)、[stripe](https://docs.stripe.com/mcp)
 
-[mcps.json](mcps.json) 单独维护远程服务。顶层 `oauthProviders` 按条目名称声明预置授权方式。`github-device` 仅用于 GitHub 官方 MCP 地址。客户端验证地址并提供公开 Client ID，目录不提供授权端点、密钥或令牌。每项只登记唯一名称、说明和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
+[mcps.json](mcps.json) 统一维护远程和 stdio 服务。顶层 `oauthProviders` 按条目名称声明预置授权方式。`github-device` 仅用于 GitHub 官方 MCP 地址。客户端验证地址并提供公开 Client ID，目录不提供授权端点、密钥或令牌。远程条目登记唯一名称、说明、类型和公开 HTTPS 端点，不包含凭据、请求头或本机启动命令。运行 `python3 tools/catalog.py` 校验两份清单。
 
 <!-- catalog:start -->
 
