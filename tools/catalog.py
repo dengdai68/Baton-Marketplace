@@ -113,6 +113,43 @@ def update_readme(plugins):
     path.write_text(before + start + "\n\n" + "\n".join(lines) + "\n\n" + end + after, encoding="utf-8")
 
 
+def validate_stdio(item):
+    name = item["name"]
+    if (set(item) - {"name", "description", "type", "version", "platform", "path", "command", "args"}
+            or name in ("constructor", "prototype")
+            or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", item.get("version", "0.0.0"))):
+        raise ValueError("Invalid stdio declaration")
+    common = {k: item[k] for k in ("path", "command", "args") if k in item}
+    variants = item.get("platform")
+    if variants in (None, "", {}):
+        variants = {"default": common}
+    elif common or not isinstance(variants, dict):
+        raise ValueError("Use platform.default for a shared fallback")
+    for key, plan in variants.items():
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)?", key) or not isinstance(plan, dict):
+            raise ValueError("Invalid platform plan")
+        if "command" in plan:
+            args = plan.get("args", [])
+            if (set(plan) - {"command", "args"} or not isinstance(plan["command"], str)
+                    or not plan["command"].strip() or chr(0) in plan["command"] or not isinstance(args, list)
+                    or not all(isinstance(arg, str) and chr(0) not in arg for arg in args)):
+                raise ValueError("Expected stdio command and string arguments")
+            continue
+        folder = plan.get("path", name)
+        if set(plan) - {"path"} or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", folder):
+            raise ValueError("Invalid installer folder")
+        directory = ROOT / "local" / folder
+        for filename in ("install.sh", "start.sh", "mcp.json"):
+            path = directory / filename
+            if path.resolve() != path or not path.is_file() or not 0 < path.stat().st_size <= 128 * 1024:
+                raise ValueError(f"Missing or invalid installer file {path}")
+        config = json.loads((directory / "mcp.json").read_bytes())
+        args = config.get("mcpServers", {}).get(name, {}).get("args")
+        if (not isinstance(args, list) or not all(isinstance(a, str) and chr(0) not in a for a in args)
+                or config != {"mcpServers": {name: {"type": "stdio", "command": "start.sh", "args": args}}}):
+            raise ValueError("Expected one matching local stdio MCP")
+
+
 def validate_mcps():
     raw = (ROOT / "mcps.json").read_bytes()
     if len(raw) > 1024 * 1024:
@@ -120,18 +157,25 @@ def validate_mcps():
     data = json.loads(raw)
     if data.get("schemaVersion") != 1 or not isinstance(data.get("entries"), list):
         raise ValueError("Invalid MCP manifest")
-    names = set()
+    if "local" in data:
+        raise ValueError("Use entries with type stdio")
+    names, endpoints = set(), {}
     for item in data["entries"]:
-        if set(item) != {"name", "description", "url"} or not all(isinstance(v, str) for v in item.values()):
-            raise ValueError("Expected MCP name, description and URL only")
-        name, url = item["name"], item["url"]
-        if name in names or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", name) or len(item["description"]) > 500:
+        name, description = item.get("name"), item.get("description")
+        if (not isinstance(name, str) or name in names or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", name)
+                or not isinstance(description, str) or len(description) > 500):
             raise ValueError("Invalid or duplicate MCP name or description")
-        if not re.fullmatch(r"https://[^/?#@\s]+(?:/[^?#\s]*)?", url) or not urlsplit(url).hostname:
-            raise ValueError("Expected public HTTPS endpoint")
         names.add(name)
+        if item.get("type") == "stdio":
+            validate_stdio(item)
+            continue
+        url = item.get("url")
+        if (item.get("type", "http") != "http" or set(item) - {"name", "description", "type", "url"}
+                or not isinstance(url, str) or not re.fullmatch(r"https://[^/?#@\s]+(?:/[^?#\s]*)?", url)
+                or not urlsplit(url).hostname):
+            raise ValueError("Expected public HTTPS endpoint")
+        endpoints[name] = url
     providers = data.get("oauthProviders", {})
-    endpoints = {item["name"]: item["url"] for item in data["entries"]}
     if not isinstance(providers, dict) or any(
         provider != "github-device" or endpoints.get(name) not in
         ("https://api.githubcopilot.com/mcp", "https://api.githubcopilot.com/mcp/")
